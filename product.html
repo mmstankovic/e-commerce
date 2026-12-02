@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./css/style.css">
+    <title>Product Details - E-Commerce</title>
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <header>
+        <div class="container">
+            <nav class="main-nav">
+                <a href="./index.html" class="logo">Corelab.</a>
+                <button class="menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <div class="menu-drawer">
+                    <button class="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+                    <ul class="nav-links">
+                        <li>
+                            <a href="./index.html">Home</a>
+                        </li>
+                        <li>
+                            <a href="./products.html">Products</a>
+                        </li>
+                        <li>
+                            <button class="cart-btn">Your Cart (<span class="items-number"></span>)</button>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="product-details">
+            <div class="container">
+                <div class="product">
+                    <div class="product-img-container">
+                        <img src="./images/polo-lacoste.webp" alt="">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Polo</span>
+                        <h1 class="product-name">Signature Polo – Green</h1>
+                        <div class="product-rating">
+                            <div class="product-rating-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="product-rating-count">(4.8 from 350 reviews)</span>
+                        </div>
+                        <p class="product-price">$229.00</p>
+                        <p class="product-color-info">
+                            Color:
+                            <span class="color-value">
+                                <span class="color-dot"></span>
+                                Green
+                            </span>
+                        </p>
+                        <div class="product-quantity">
+                            <p class="product-option-label">Quantity</p>
+                            <div class="product-quantity-control">
+                                <button><i class="fa-solid fa-minus"></i></button>
+                                <input type="number" value="1" min="1" id="quantity" name="quantity">
+                                <button><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="product-sizes">
+                            <p class="product-option-label">Available Size</p>
+                            <div class="product-size-options">
+                                <button class="size-btn product-size">s</button>
+                                <button class="size-btn product-size">m</button>
+                                <button class="size-btn product-size">l</button>
+                                <button class="size-btn product-size">xl</button>
+                            </div>
+                        </div>
+                        <button class="product-add-to-cart">Add to Cart</button>
+                        <div class="product-meta">
+                            <p class="product-sku">SKU: <span>GHTFT95245AAA</span></p>
+                            <p class="product-tags">Tags: <span>Men, Coat, Fashion</span></p>
+                            <div class="product-share">
+                                <span>Share: </span>
+                                <a href="#">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa-brands fa-twitter"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                                <a href="#">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-drawer">
+        <div class="cart-header">
+            <button class="close-cart-btn"><i class="fa-duotone fa-solid fa-xmark"></i></button>
+            <h1 class="cart-title">Your shopping cart</h1>
+        </div>
+        <div class="cart-content">
+            <p class="cart-empty-message"></p>
+            <ul class="cart-list"></ul>
+        </div>
+        <div class="cart-footer">
+            <p class="total">Total: <span class="sum"></span></p>
+            <button class="checkout-btn">
+                Checkout
+            </button>
+        </div>
+    </aside>
+
+    <div class="toast-container"></div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 E-Commerce. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

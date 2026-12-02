@@ -59,12 +59,17 @@ function renderProducts(data, container) {
         li.classList.add('product-item')
         li.id = item.id
 
+        const imageLink = document.createElement('a')
+        imageLink.href = `product.html?id=${item.id}`
+        imageLink.classList.add('product-link')
+
         const imageContainer = document.createElement('div')
         imageContainer.classList.add('image-container')
         const image = document.createElement('img')
         image.src = item.image
 
         imageContainer.appendChild(image)
+        imageLink.appendChild(imageContainer)
 
         const divContainer = document.createElement('div')
         divContainer.classList.add('product-item-info')
@@ -101,7 +106,7 @@ function renderProducts(data, container) {
 
         divContainer.appendChild(actionContainer)
 
-        li.append(imageContainer, divContainer)
+        li.append(imageLink, divContainer)
 
         container.appendChild(li)
 
