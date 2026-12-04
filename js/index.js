@@ -1,5 +1,6 @@
 import { products } from '../data/products.js'
 import { getCart, addItemToCart, increaseCartItemQuantity, decreaseCartItemQuantity, removeItemFromCart } from './cart.js'
+import { renderProductDetails } from './product.js'
 const featuredList = document.querySelector('.featured-product-list')
 const productList = document.querySelector('.product-list')
 const cartBtn = document.querySelector('.cart-btn')
@@ -20,6 +21,7 @@ const searchInputElement = document.querySelector('.search-input')
 const categorySelect = document.querySelector('.category')
 const noProductsMessage = document.querySelector('.no-products-message')
 const sortSelect = document.querySelector('.sort')
+const productContainer = document.querySelector('.product-container')
 
 let selectedSizes = {}
 let searchInput = ''
@@ -122,6 +124,10 @@ if (productList) {
 
 if (featuredList) {
     renderProducts(featured, featuredList)
+}
+
+if(productContainer) {
+    renderProductDetails()
 }
 
 function renderFilterOptions() {
