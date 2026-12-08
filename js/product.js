@@ -39,9 +39,10 @@ export function renderProductDetails() {
     productName.textContent = product.name
     productName.classList.add('product-name')
 
-    const productRating = document.createElement('div')
+    const productRating = document.createElement('a')
+    productRating.href = '#reviews-section'
     productRating.classList.add('product-rating')
-    const productRatingStars = document.createElement('div')
+    const productRatingStars = document.createElement('span')
     productRatingStars.classList.add('product-rating-stars')
 
     Array.from({ length: 5 }, () => {

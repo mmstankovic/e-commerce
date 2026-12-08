@@ -49,6 +49,75 @@
                 </div>
             </div>
         </section>
+
+        <section class="product-reviews" id="reviews-section">
+            <div class="container">
+                <h2 class="reviews-title">Customer reviews</h2>
+                <div class="reviews-layout">
+                    <div class="reviews-list-wrapper">
+                        <ul class="reviews-list">
+                            <li class="review-item">
+                                <div class="review-header">
+                                    <div class="review-author-info">
+                                        <span class="review-author">John Doe</span>
+                                        <time class="review-date" datetime="2026-12-05">3 days ago</time>
+                                    </div>
+                                    <div class="review-stars" aria-label="Ocena 4 od 5">
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <p class="review-comment">
+                                    Nice fashion jacket. It wear very sharply on the body.
+                                </p>
+                            </li>
+                        </ul>
+                        <p class="no-reviews-msg" id="no-reviews-msg" hidden>
+                            There are no reviews for this product yet. Be the first!
+                        </p>
+                    </div>
+                    <div class="reviews-form-wrapper">
+                        <h3>Add your review</h3>
+                        <form class="review-form" id="review-form">
+                            <div class="form-group">
+                                <label for="reviewer-name">Name *</label>
+                                <input type="text" id="reviewer-name" required placeholder="Ex. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Your Rating *</label>
+                                <div class="rating-container" id="star-rating" aria-label="Product rating">
+                                    <button type="button" class="star" data-value="1" aria-label="1 star">
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="2" aria-label="2 stars">
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="3" aria-label="3 stars">
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="4" aria-label="4 stars">
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="star" data-value="5" aria-label="5 stars">
+                                        <i class="fa-regular fa-star" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <input type="hidden" name="rating" id="rating-value" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="review-comment">Add detailed review *</label>
+                                <textarea id="review-comment" rows="5" required
+                                    placeholder="Share your experience..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit-review">Send review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <aside class="cart-drawer">
