@@ -12,3 +12,11 @@ export const products = [
     { id: 11, name: 'Signature Polo – Green', price: 80.80, category: 'Polo', sizes: ['s', 'm', 'l', 'xl'], image: '../images/polo-lacoste.webp' },
     { id: 12, name: 'Heritage Leather Sneakers - Blue', price: 120.50, category: 'Sneakers', sizes: [41, 42, 43, 44, 45], image: '../images/shoes-blue.webp', featured: true }
 ]
+
+export const reviews = [
+    {id:1, author: 'Michael Anderson', comment:'Great quality and a perfect fit. Very comfortable to wear!', productId:1, rating: 5, date: '2026-12-09T14:30:00Z'},
+    {id:2, author: 'Ethan Parker', comment:'Super comfortable! I can wear them all day without any discomfort.', productId:6, rating: 4, date: '2026-12-07T10:15:00Z'},
+    {id:3, author: 'Henry Walker', comment:'Soft, breathable fabric and excellent quality. Very happy with this purchase!', productId:12, rating: 4, date: '2026-11-25T18:00:00Z'},
+    {id:4, author: 'Jack Roberts', comment:'The material feels really nice, and the shirt looks even better in person.', productId:1, rating: 4, date: '2026-11-25T20:00:00Z'},
+    {id:5, author: 'Daniel Thompson', comment:'The fabric feels soft and lightweight. Definitely a great addition to my wardrobe.', productId:7, rating: 3, date: '2026-12-10T19:00:00Z'}
+]

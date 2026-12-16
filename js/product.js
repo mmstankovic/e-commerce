@@ -1,10 +1,12 @@
-import { products } from '../data/products.js'
+import { products, reviews } from '../data/products.js'
 const productElement = document.querySelector('.product-container')
+const reviewsList = document.querySelector('.reviews-list')
+const noReviewsMessage = document.querySelector('#no-reviews-msg')
+
+const params = new URLSearchParams(window.location.search)
+const id = Number(params.get('id'))
 
 export function renderProductDetails() {
-    const params = new URLSearchParams(window.location.search)
-    const id = Number(params.get('id'))
-
     const product = products.find((item) => item.id === id)
 
     if (!product) {
@@ -14,6 +16,10 @@ export function renderProductDetails() {
                 <a href='products.html'>Back to products</a>
             </div>
         `
+        
+        const reviewsSection = document.getElementById('reviews-section');
+        if (reviewsSection) reviewsSection.hidden = true;
+        
         return
     }
 
@@ -39,20 +45,20 @@ export function renderProductDetails() {
     productName.textContent = product.name
     productName.classList.add('product-name')
 
+    const productReviews = reviews.filter((item) => item.productId === product.id)
+    const totalReviews = productReviews.length 
+    const averageRating = totalReviews > 0 ? productReviews.reduce((acc, item) => acc + item.rating,0) / totalReviews  : 0
+
     const productRating = document.createElement('a')
     productRating.href = '#reviews-section'
     productRating.classList.add('product-rating')
     const productRatingStars = document.createElement('span')
     productRatingStars.classList.add('product-rating-stars')
 
-    Array.from({ length: 5 }, () => {
-        const star = document.createElement('i')
-        star.classList.add('fa-solid', 'fa-star')
-        productRatingStars.appendChild(star)
-    })
+    renderRatingStars(Math.round(averageRating), productRatingStars)
 
     const productRatingCount = document.createElement('span')
-    productRatingCount.textContent = '(4.8 from 350 reviews)'
+    productRatingCount.textContent = totalReviews > 0 ? `(${averageRating.toFixed(1)} from ${totalReviews} ${totalReviews === 1 ? 'review' : 'reviews'})` : '(No reviews yet)'
     productRatingCount.classList.add('product-rating-count')
     productRating.append(productRatingStars, productRatingCount)
 
@@ -139,4 +145,97 @@ export function renderProductDetails() {
 
     wrapper.append(productImgContainer, productInfo)
     productElement.appendChild(wrapper)
+}
+
+export function renderProductReviews() {
+    reviewsList.innerHTML = ''
+
+    const productReviews = reviews.filter((item) => item.productId === id)
+
+    if(productReviews.length === 0) {
+        noReviewsMessage.hidden = false
+        return 
+    }
+
+    noReviewsMessage.hidden = true
+
+    productReviews.forEach((review) => {
+        const reviewItem = document.createElement('li')
+        reviewItem.classList.add('review-item')
+
+        const reviewHeader = document.createElement('div')
+        reviewHeader.classList.add('review-header')
+
+        const reviewAuthorInfo = document.createElement('div')
+        reviewAuthorInfo.classList.add('review-author-info')
+
+        const reviewAuthor = document.createElement('span')
+        reviewAuthor.textContent = review.author
+        reviewAuthor.classList.add('review-author')
+
+        const reviewDate = document.createElement('time')
+        reviewDate.textContent = formatRelativeDate(review.date)
+        reviewDate.dateTime = review.date
+        reviewDate.classList.add('review-date')
+
+        reviewAuthorInfo.append(reviewAuthor, reviewDate)
+
+        const reviewStars = document.createElement('div')
+        reviewStars.classList.add('review-stars')
+
+        renderRatingStars(review.rating, reviewStars)
+
+        reviewHeader.append(reviewAuthorInfo, reviewStars)
+
+        const reviewComment = document.createElement('p')
+        reviewComment.textContent = review.comment 
+        reviewComment.classList.add('review-comment')
+
+        reviewItem.append(reviewHeader, reviewComment)
+
+        reviewsList.appendChild(reviewItem)
+    })
+
+}
+
+function renderRatingStars(rating,container) {
+    container.innerHTML = '';
+    container.ariaLabel = `Rating ${rating} out of 5`;
+
+    Array.from({length: 5}, (_, index) => {
+        const starIcon = document.createElement('i')
+        const starClass = index < rating ? 'fa-solid' : 'fa-regular'
+        starIcon.classList.add(starClass, 'fa-star')
+        starIcon.ariaHidden = 'true'
+        container.appendChild(starIcon)
+    })
+}
+
+function formatRelativeDate(dateString) {
+    const date = new Date(dateString)
+    const now = new Date()
+
+    const diffInSeconds = Math.floor((date - now) / 1000)
+
+    if(Math.abs(diffInSeconds) < 60) {
+        return 'Just now'
+    }
+
+    const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+    const intervals = [
+        { unit: 'year', seconds: 31536000 },
+        { unit: 'month', seconds: 2592000 },
+        { unit: 'week', seconds: 604800 },
+        { unit: 'day', seconds: 86400 },
+        { unit: 'hour', seconds: 3600 },
+        { unit: 'minute', seconds: 60 }
+    ];
+
+    for (const interval of intervals) {
+        const count = Math.trunc(diffInSeconds / interval.seconds);
+        if (Math.abs(count) >= 1) {
+            return rtf.format(count, interval.unit);
+        }
+    }
 }
